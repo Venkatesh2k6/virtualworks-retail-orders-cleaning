@@ -1,0 +1,13 @@
+check,pass
+No exact duplicates,True
+Unique order IDs,True
+All dates in 2025,True
+Canonical cities,True
+Positive integer quantity,True
+Positive recorded price,True
+"Discount in [0,1]",True
+Ratings 1–5,True
+Expected row count,True
+No unexplained numeric blanks,True
+No empty text fields,True
+Quarantine reconciliation,True

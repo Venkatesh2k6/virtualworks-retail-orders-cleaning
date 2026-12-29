@@ -1,0 +1,19 @@
+step,column,problem,rule,rows_affected,why
+1,*,Exact duplicate rows,Keep first identical row,37,Avoid double counting
+2,order_id,ID shared by distinct records,Quarantine all records for conflicting IDs,6,No reliable way to choose the true order
+3,quantity,Invalid quantity,"Quarantine missing, fractional or nonpositive quantities",18,Actual units cannot be inferred
+4,order_date,Mixed date formats,Parse to YYYY-MM-DD,509,Unambiguous chronological sorting
+5,customer_name,Inconsistent name formatting,Trim and title-case names; blank to Unknown,191,Consistent display for fictional names
+6,city,City variants and missing cities,"Normalize case, spacing and city aliases; blank to Unknown",272,Avoid splitting one city across groups; state alone cannot identify a city
+7,state,Missing or inconsistent state,Normalize state; infer blank only from unique city mapping,22,Use only observed unambiguous evidence
+8,category,Category variants,Map category aliases and case,137,Stable category grouping
+9,product,Possible spacing variation,Trim and collapse spacing; blank to Unknown,0,Preserve product labels and units
+10,quantity,Numeric stored as text,Parse integer quantity,1190,Enable numeric validation and aggregation
+11,unit_price,Mixed currency formats and missing prices,Parse INR price; blank remains missing,1190,No reliable price can be inferred from product alone
+12,price_status,Missing price needs explanation,Add price availability flag,1190,Distinguish unknown prices from zero
+13,discount,Mixed discount units and blanks,Convert percentage points or fractions to fraction; blank remains missing,1190,"Blank means not recorded, not zero"
+14,discount_status,Missing discount needs explanation,Add discount availability flag,1190,Distinguish unknown discounts from zero
+15,payment_method,Payment variants and missing values,Map payment variants; blank to Unknown,259,Use the dictionary payment groups
+16,delivery_status,Status case variants,Normalize delivery status case,51,Consistent status groups
+17,rating,Invalid and missing ratings,Keep integer ratings 1–5; invalid or absent to missing,1190,Do not invent customer feedback
+18,rating_status,Missing or invalid rating needs explanation,Add rating reason flag,1190,Separate unrated orders from invalid ratings

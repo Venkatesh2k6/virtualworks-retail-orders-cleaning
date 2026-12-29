@@ -1,0 +1,14 @@
+column,read_type,blank_cells,whitespace_only,distinct_including_blank,repeated_values_after_first
+order_id,object,0,0,1211,40
+order_date,object,0,0,695,556
+customer_name,object,0,0,1037,214
+city,object,11,0,39,1212
+state,object,22,0,15,1236
+category,object,0,0,16,1235
+product,object,0,0,28,1223
+quantity,object,0,0,8,1243
+unit_price,object,28,0,193,1058
+discount,object,48,0,19,1232
+payment_method,object,32,0,10,1241
+delivery_status,object,0,0,8,1243
+rating,object,357,0,8,1243
